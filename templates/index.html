@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PyAnalytics Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 30px;
+        }
+
+        h1 {
+            color: #222;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            background: white;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #222;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>PyAnalytics Expense Dashboard</h1>
+
+    <div class="card">
+        <h2>Total Expenses: ₹{{ "%.2f"|format(total) }}</h2>
+        <p>Number of Expenses: {{ expense_count }}</p>
+    </div>
+
+    <div class="card">
+        <h2>Category-wise Expenses</h2>
+        {% for category, amount in category_totals.items() %}
+            <p>{{ category }}: ₹{{ "%.2f"|format(amount) }}</p>
+        {% else %}
+            <p>No expenses found.</p>
+        {% endfor %}
+    </div>
+
+    <div class="card">
+        <h2>Recent Expenses</h2>
+        <table>
+            <tr>
+                <th>Date</th>
+                <th>Category</th>
+                <th>Description</th>
+                <th>Amount</th>
+            </tr>
+
+            {% for expense in expenses %}
+            <tr>
+                <td>{{ expense[0] }}</td>
+                <td>{{ expense[1] }}</td>
+                <td>{{ expense[2] }}</td>
+                <td>₹{{ "%.2f"|format(expense[3]) }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4">No expenses available.</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <p><a href="/expenses">View All Expenses</a></p>
+
+</body>
+</html>
